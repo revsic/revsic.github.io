@@ -1,7 +1,9 @@
 ---
 title: "On 2020 as researcher"
 date: 2020-12-29T15:58:56+09:00
-draft: true
+draft: false
+_build:
+  list: never
 
 # post thumb
 image: "images/post/on2020dev/head.jpg"
