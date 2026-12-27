@@ -145,22 +145,6 @@ type : "about"
       <div class="bio-section">
         <h3 class="bio-section-title">Publications</h3>
         <div class="bio-card bio-card--pub">
-          <div class="bio-pub-teaser bio-pub-teaser--soon">Coming soon</div>
-          <div class="bio-card-body">
-            <h5>Rolling Flow Policy: What Makes Streaming Policies Reactive and Consistent</h5>
-            <p>Hyedo Kim, <strong>Youngjoong Kim</strong>, Chanyoung Park, Suhan Park<sup>&dagger;</sup>, Jaesik Park<sup>&dagger;</sup></p>
-            <p class="bio-pub-venue">Under review</p>
-          </div>
-        </div>
-        <div class="bio-card bio-card--pub">
-          <div class="bio-pub-teaser bio-pub-teaser--soon">Coming soon</div>
-          <div class="bio-card-body">
-            <h5>Compositional Diffusion Planning with Chunk Selection and Reachability Measure</h5>
-            <p>Chanyoung Park, <strong>Youngjoong Kim</strong>, Jaesik Park<sup>&dagger;</sup></p>
-            <p class="bio-pub-venue">Preprint · <a href="https://arxiv.org/abs/2610.38291">arXiv</a></p>
-          </div>
-        </div>
-        <div class="bio-card bio-card--pub">
           <div class="bio-pub-teaser"><img src="/images/publications/fsf-dmd.png" alt="FSF-DMD overview" loading="lazy"></div>
           <div class="bio-card-body">
             <h5>Distribution Matching Distillation without Fake Score Network</h5>
@@ -174,6 +158,22 @@ type : "about"
             <h5>Stabilizing Consistency Training: A Flow Map Analysis and Self-Distillation</h5>
             <p><strong>Youngjoong Kim</strong>, Duhoe Kim, Woosung Kim, Jaesik Park<sup>&dagger;</sup></p>
             <p class="bio-pub-venue"><a href="https://openreview.net/forum?id=Qx2FrHDVzp"><strong>TMLR 2026</strong></a> · <a href="https://snu-vgilab.github.io/improvedSelfDistillation/">Project Page</a> · <a href="https://arxiv.org/abs/2601.22679">arXiv</a></p>
+          </div>
+        </div>
+        <div class="bio-card bio-card--pub">
+          <div class="bio-pub-teaser"><img src="/images/publications/scd.png" alt="SCD reachability evaluation and route selection" loading="lazy"></div>
+          <div class="bio-card-body">
+            <h5>Compositional Diffusion Planning with Chunk Selection and Reachability Measure</h5>
+            <p>Chanyoung Park, <strong>Youngjoong Kim</strong>, Jaesik Park<sup>&dagger;</sup></p>
+            <p class="bio-pub-venue">Preprint · <a href="https://arxiv.org/abs/2610.38291">arXiv</a></p>
+          </div>
+        </div>
+        <div class="bio-card bio-card--pub">
+          <div class="bio-pub-teaser bio-pub-teaser--soon">Coming soon</div>
+          <div class="bio-card-body">
+            <h5>Rolling Flow Policy: What Makes Streaming Policies Reactive and Consistent</h5>
+            <p>Hyedo Kim, <strong>Youngjoong Kim</strong>, Chanyoung Park, Suhan Park<sup>&dagger;</sup>, Jaesik Park<sup>&dagger;</sup></p>
+            <p class="bio-pub-venue">Under review</p>
           </div>
         </div>
       </div>
