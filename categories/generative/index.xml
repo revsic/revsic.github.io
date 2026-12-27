@@ -23,11 +23,11 @@
       <description>VALL-E and residual quantization. Keyword: VALL-E, EnCodec, Residual Quantization, DDPM, Diffusion Introduction</description>
     </item>
     <item>
-      <title>Essay: Generative models, Mode coverage</title>
+      <title>Generative models, Mode coverage</title>
       <link>https://revsic.github.io/blog/coverage/</link>
       <pubDate>Sun, 15 Jan 2023 11:03:08 +0900</pubDate>
       <guid>https://revsic.github.io/blog/coverage/</guid>
-      <description>Essay of generative models, Mode coverage Keyword: Excplicit, Implicit modeling, Contrastive learning Introduction</description>
+      <description>Keyword: Excplicit, Implicit modeling, Contrastive learning Introduction&#xA;근래의 Generative Models는 VAE[arXiv:2112.</description>
     </item>
     <item>
       <title>Rewriting a Deep Generative Model</title>

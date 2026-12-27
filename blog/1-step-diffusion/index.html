@@ -5,7 +5,7 @@
 
   <!-- mobile responsive meta -->
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="Essay: VAE as a 1-step Diffusion Model">
+  <meta name="description" content="VAE as a 1-step Diffusion Model">
   <meta name="author" content="YoungJoong Kim">
   <meta name="generator" content="Hugo 0.125.7">
 
@@ -105,7 +105,7 @@
         <a href="/categories/bayesian"
           class="text-primary">Bayesian</a>
         
-        <h2>Essay: VAE as a 1-step Diffusion Model</h2>
+        <h2>VAE as a 1-step Diffusion Model</h2>
         <div class="mb-3 post-meta">
           <span>By YoungJoong Kim</span>
           
@@ -114,11 +114,10 @@
           
         </div>
         
-        <img src="/images/post/1-step-diffusion/vae.png" class="img-fluid w-100 mb-4" alt="Essay: VAE as a 1-step Diffusion Model">
+        <img src="/images/post/1-step-diffusion/vae.png" class="img-fluid w-100 mb-4" alt="VAE as a 1-step Diffusion Model">
         
         <div class="content mb-5">
           <ul>
-<li>Essay on VAE and its relationship to diffusion model</li>
 <li>Keyword: VAE, Diffusion Model, VDM, VLB</li>
 </ul>
 <p><strong>Introduction</strong></p>
@@ -147,12 +146,12 @@
 <tr>
 <td>Generation</td>
 <td>Single forward pass</td>
-<td>Multiple forward passe (T-steps)</td>
+<td>Multiple forward passes</td>
 </tr>
 <tr>
 <td>Architecture</td>
 <td>Autoencoder w/Bottleneck</td>
-<td>U-Net w/Time-embedding</td>
+<td>U-Net w/Time condition</td>
 </tr>
 </tbody>
 </table>
@@ -160,7 +159,7 @@
 <p>VAE는 몇 가지 문제 상황을 가정한다.</p>
 <p>어떤 데이터셋 $X = \{x_i\}^N_{i=1}$는 Random variable $x$에서 i.i.d.로 샘플링되었다. 우리는 이 데이터가 관측되지 않은 random variable $z$에 어떤 random process를 취해 생성되었다 가정할 것이다.</p>
 <p>$z$는 prior distribution $p(z)$에서 샘플링되고, $x$는 조건부 분포 $p(x|z;\theta)$에 의해 생성된다. (그리고 각 분포는 $z$와 $\theta$에 대해 미분가능하다 가정한다)</p>
-<p>우리는 $p(z)$가 어떻게 생긴 분포인지 모르기 때문에, $p(x; \theta) = \int p(z)p(x|z; \theta)dz$의 marginalize가 불가능하다. (그렇기에 true posterior $p(z|x) = p(x|z)p(z)/(x)$ 역시 연산 불가능하다)</p>
+<p>우리는 $p(z)$가 어떻게 생긴 분포인지 모르기 때문에, $p(x; \theta) = \int p(z)p(x|z; \theta)dz$의 marginalize가 불가능하다. 그렇기에 또한 true posterior $p(z|x) = p(x|z)p(z)/(x)$ 역시 연산 불가능하다.</p>
 <p>이에 대응하고자 VAE에서는 approximate posterior $q(z|x; \phi)$를 도입하여 $\phi$와 $\theta$를 동시에 업데이트할 수 있는 objective function $\mathcal L$을 제안하였다.</p>
 <p>$$\log p(x;\theta) = \mathcal L(x; \theta, \phi) + D_{KL}(q(z|x;\phi) || p(z|x;\theta))$$
 $$\mathcal L(x; \theta, \phi) = \mathbb E_{q(z|x; \phi)}\left[\log p(x|z; \theta)\right] - D_{KL}(q(z|x; \phi)||p(z))$$</p>
@@ -178,8 +177,8 @@ $$\mathcal L_{T}(x; \theta) = -\sum^T_{i=1}\mathbb E_{q(x_i|x)} D_{KL}\left[q(x_
 <p>작은 latent variable은 초기 GAN[<a href="https://arxiv.org/abs/1406.2661">arXiv:1406.2661</a>] 기반의 모델에서도 공통으로 나타나는 특징이다.</p>
 <p>이후 VAE와 GAN 모두, 데이터 차원과 같은 크기의 잠재 변수를 도입하여 성능 향상을 본 모델이 나온다. StyleGAN[<a href="https://arxiv.org/abs/1812.04948">arXiv:1812.04948</a>]은 이미지의 stochastic detail을 생성하기 위해 $\mathbb R^{\mathrm{H\times W\times 1}}$의 single-channel noise를 더하였고, NVAE[<a href="https://arxiv.org/abs/2007.03898">arXiv:2007.03898</a>]는 U-Net-like architecture를 도입하면서 residual signal을 latent variable로 모델링한다.</p>
 <figure><img src="/images/post/1-step-diffusion/1.png"
-    alt="Left: Figure 1, Karras et al.(StyleGAN), 2018 / Right: Figure 2, Vahdat &amp;amp; Kautz(NVAE), 2020." width="100%"><figcaption>
-      <p>Left: Figure 1, Karras et al.(StyleGAN), 2018 / Right: Figure 2, Vahdat &amp; Kautz(NVAE), 2020.</p>
+    alt="(Left) Fig. 1, Karras et al., 2018 (StyleGAN), (Right) Fig. 2, Vahdat &amp;amp; Kautz, 2020. (NVAE)" width="100%"><figcaption>
+      <p>(Left) Fig. 1, Karras et al., 2018 (StyleGAN), (Right) Fig. 2, Vahdat &amp; Kautz, 2020. (NVAE)</p>
     </figcaption>
 </figure>
 
@@ -294,6 +293,9 @@ $$\mathcal L_{2T}(x; \theta) - \mathcal L_{T}(x; \theta) = -\frac{1}{2}\mathbb E
           </li>
           <li class="mb-3"><a class="text-dark"
               href="/categories/vocoder">Vocoder</a>
+          </li>
+          <li class="mb-3"><a class="text-dark"
+              href="/categories/writing">Writing</a>
           </li>
         </ul>
       </div>

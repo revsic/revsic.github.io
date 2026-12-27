@@ -121,7 +121,7 @@
 <ul>
 <li>Research about the Automatic Fuzzing Harness Generation</li>
 <li>Keyword: Software Testing, Fuzzing, Harness Generation, Large Language Model, LLM</li>
-<li>Basis: How to increate Branch Coverage in fuzzing.</li>
+<li>Question: How to increase Branch Coverage in fuzzing.</li>
 <li>Problem: Low TP Rate in Harness Generation with PromptFuzz.</li>
 <li>Solution: Agentic Harness Generation.</li>
 <li>Benefits: Improved Branch Coverage of the three projects; libxml2, libpcap, and libaom.</li>
@@ -142,7 +142,7 @@
 <p>다만, 이러한 Harness를 작성하기 위해서는 테스트 대상에 관한 이해가 선행되어야 하며, 테스트 대상에 새 기능이 추가 되거나 수정될 경우 Harness 역시 수정되어야 할 수 있다.</p>
 <p>OSS-Fuzz-Gen, PromptFuzz 등 프로젝트는 이에 대응하기 위해 LLM을 활용하여 Harness를 생성, Fuzzing을 수행한다. Harness 작성 시간을 단축하고, Fuzzing의 진행 경과에 따라 동적으로 테스트가 부족한 영역에 Harness를 보강하여 전반적인 테스트 커버리지를 높여간다.</p>
 <p>이번 졸업 프로젝트는 이러한 맥락 속에서 OSS-Fuzz-Gen과 PromptFuzz의 문제점을 정의하고, 그 개선점으로 AgentFuzz; Agentic fuzz harness generation을 제안한다.</p>
-<p><strong>Relative Works: OSS-Fuzz-Gen</strong></p>
+<p><strong>Related Work: OSS-Fuzz-Gen</strong></p>
 <p>OSS-Fuzz[<a href="https://github.com/google/oss-fuzz">google/oss-fuzz</a>]는 구글에서 운영하는 오픈소스 Fuzzing 프로젝트이다. 오픈소스 제공자가 빌드 스크립트와 Fuzzer를 제공하면 구글이 ClusterFuzz[<a href="https://github.com/google/clusterfuzz">google/cluster-fuzz</a>]를 통해 Google Cloud Platform(이하 GCP) 위에서 분산 Fuzzing을 구동-결과를 통고해 주는 방식으로 작동한다.</p>
 <figure><img src="/images/post/agentfuzz/ossfuzz.png"
     alt="Figure 1. google/oss-fuzz#Overview" width="100%"><figcaption>
@@ -235,7 +235,7 @@
 <p>FYI. 끝내 Syntax Error 해결에 실패한 경우 해당 Harness는 폐기하고, LLM에게 새 Harness 합성을 요구한다.</p>
 <p>정상 작동한 Harness는 ClusterFuzz로 전달되고, GCP 위에서 Fuzzer를 구동한다.</p>
 <p>OSS-Fuzz-Gen은 LLM을 활용하여 tinyxml2 등 프로젝트에서 Test Coverage를 30%까지 추가 획득하였다고 이야기한다[<a href="https://security.googleblog.com/2023/08/ai-powered-fuzzing-breaking-bug-hunting.html">googleblog</a>].</p>
-<p><strong>Relative Works: PromptFuzz</strong></p>
+<p><strong>Related Work: PromptFuzz</strong></p>
 <p>OSS-Fuzz-Gen은 LLM을 기반으로 가용한 Harness를 생성할 수 있다는 점을 보였다. 하지만, 대개 함수 개개에 대한 Harness를 작성하기에, API 간의 유기 관계를 테스트하는 것에는 한계가 있다. 특히나 Internal State를 공유하고, 이에 따라 조건 분기를 취하는 라이브러리의 경우, 어떻게 API를 조합하느냐에 따라 trigging할 수 있는 코드 블럭의 부류가 달라질 수 있다.</p>
 <p>PromptFuzz[<a href="https://arxiv.org/abs/2312.17677">arXiv:2312.17677</a>, <a href="https://github.com/PromptFuzz/PromptFuzz">git+PromptFuzz/PromptFuzz</a>]는 이에 대응하고자 여러 API를 하나의 Harness에서 동시에 호출하는 방식을 취하고, 어떤 API를 선택하는 것이 테스트에 유리할지 전략을 제시한다.</p>
 <figure><img src="/images/post/agentfuzz/workflow.png"
@@ -1224,7 +1224,7 @@ PromptFuzz는 Rust로 구현되어 있었고, 그다지 친숙하지는 않은 �
 </span></span></code></pre></div><p>Coverage Ungrowth, Critical Path Unhit의 주요 문제는 생성된 Harness가 Mutated Input Byte Stream이 아닌 상수 입력을 사용하는 사례가 잦다는 것이다. 이는 PromptFuzz에서도 동일하게 발생한다.</p>
 <p>위에서는 언급하지 않았지만, PromptFuzz는 생성된 Harness에 대해 상수 Literal을 AST 수준에서 발췌하여 Fuzzed Data Provider(이하 FDP)로 대치한다. 이후 상수는 Corpus 뒤에 덧붙여져 FDP에 의해 전달되며, 마찬가지로 Mutation의 대상으로 삼아진다.</p>
 <p>결국 PromptFuzz 또한 이러한 문제를 인지하고 있었으며, 그의 대책으로 FDP를 도입한 것으로 보인다.</p>
-<p>AgentFuzz에서는 아직 FDP 대치 모듈을 구현하지 않았기에, 관련된 논의는 Future Works로 남긴다.</p>
+<p>AgentFuzz에서는 아직 FDP 대치 모듈을 구현하지 않았기에, 관련된 논의는 Future Work로 남긴다.</p>
 <p><strong>Prompt Engineering</strong></p>
 <p>LLM의 Reaction이 의도와 다름을 확인하였다. 이에 의도에 맞는 Reaction을 보이도록 가이드라인을 주고자, Zero-shot CoT Prompting을 시도하였다.</p>
 <p>가장 크게 Coverage Ungrowth의 피드백으로는 이 단계가 숫자 싸움이 아닌 Unique Branch를 탐색하는 과정임을 밝히고, 단순 API를 추가하기보다는 다양한 방면에서 Harness를 검토하길 권고했다. 예로, Mutated Input Byte Stream을 사용하도록 권고하고, 상수 키를 통한 gathering보다는 iteration을 통해 데이터를 획득하는 방향을 제안하였다.</p>
@@ -1533,14 +1533,15 @@ PromptFuzz는 Rust로 구현되어 있었고, 그다지 친숙하지는 않은 �
 </tbody>
 </table>
 <p>libpcap, libxml2, libaom에서는 성능 향상을 확인, lcms, c-ares, zlib, libtiff에서는 큰 하락을 보였다.</p>
-<p><strong>Future works</strong></p>
-<p>여전히 실험해 보고 점검해 보아야 할 영역이 많다. <br>
-Q. Context length를 줄인 것이 실질적으로 반복 현상 완화에 도움이 되었는가 <br>
-Q. <code>Quality</code> 지표는 생성에 영향을 미치는가, API가 1회만 테스트 될 경우 조합에 관한 시도는 없는 것 아닌가 <br>
-Q. Prompt Engineering을 통해 더 개선할 수 있는가 <br>
-Q. Coverage Ungrowth에는 어떤 피드백이 유효한가</p>
-<p>그 외에도 lcms, c-ares, zlib, libtiff에서는 왜 성능 하락이 발생했는지도 확인이 필요하고, <br>
-FDP 도입 및 스케쥴러의 구현도 필요하다.</p>
+<p><strong>Future work</strong></p>
+<p>여전히 실험해 보고 점검해 보아야 할 영역이 많다.</p>
+<ul>
+<li>Context length를 줄인 것이 실질적으로 반복 현상 완화에 도움이 되었는가</li>
+<li><code>Quality</code> 지표는 생성에 영향을 미치는가, API가 1회만 테스트 될 경우 조합에 관한 시도는 없는 것 아닌가</li>
+<li>Prompt Engineering을 통해 더 개선할 수 있는가</li>
+<li>Coverage Ungrowth에는 어떤 피드백이 유효한가</li>
+</ul>
+<p>그 외에도 lcms, c-ares, zlib, libtiff에서는 왜 성능 하락이 발생했는지도 확인이 필요하고, FDP 도입 및 스케줄러의 구현도 필요하다.</p>
 <p>급하게 졸업 프로젝트를 마무리 짓다 보니 아쉬운게 많다. <br>
 시간이 된다면, 더 투자하여 개선을 시도해보고자 한다.</p>
 
@@ -1600,6 +1601,9 @@ FDP 도입 및 스케쥴러의 구현도 필요하다.</p>
           </li>
           <li class="mb-3"><a class="text-dark"
               href="/categories/vocoder">Vocoder</a>
+          </li>
+          <li class="mb-3"><a class="text-dark"
+              href="/categories/writing">Writing</a>
           </li>
         </ul>
       </div>

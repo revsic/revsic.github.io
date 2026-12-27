@@ -138,9 +138,11 @@
 <p>CNP는 함수를 observation에 대한 조건부 분포로 가정한다. CNP는 observation을 고정된 크기의 embedding vector로 표현하고, 이를 토대로 새로운 query에 대한 추론을 만든다. 이 모든 것이 NN을 통한 single forward pass에 이뤄지기 때문에 관측수 n과 쿼리수 m에 대해 O(n + m)의 복잡도만을 요구로 한다.</p>
 <p>observation O가 주어질 때 CNP는 $Q_\theta$ 의 conditional process를 가정한다. 기존의 stochastic process처럼 O와 T의 순서에 대해 추론이 변하지 않는 permutation invariance를 보장한다. 또한 factorization $Q_\theta(f(T)|O, T)=\Pi_{x \in T}Q_\theta(f(x)|O, x)$을 가정한다.</p>
 <p>CNP의 구조는 다음과 같다.</p>
-<p>$r_i = h_\theta(x_i, y_i) \quad \forall (x_i, y_i) \in O$</p>
-<p>$r = \oplus^n_i r_i$</p>
-<p>$\phi_i = g_\theta(x_i, r) \quad \forall x_i \in T$</p>
+<p>$$\begin{align}
+r_i &amp;= h_\theta(x_i, y_i) \quad \forall (x_i, y_i) \in O \\
+r &amp;= \oplus^n_i r_i \\
+\phi_i &amp;= g_\theta(x_i, r) \quad \forall x_i \in T
+\end{align}$$</p>
 <p>이 때 $h_\theta: X \times Y \to \mathbb R^d$ 이고, $g_\theta: X \times \mathbb R^d \to \mathbb R^e$ 이다. $\oplus$는 observation embedding을 합치는 operation으로 본문에서는 permutation invariance를 지키기 위해 commutative 하다는 가정을 두었다.</p>
 <p>그 결과 process는 $Q_\theta(f(x_i) | O, x_i) = Q(f(x_i) | \phi_i)$ 로 표현되며, 이 과정이 NN forward pass만으로 이뤄지기 때문에 O(n + m)의 복잡도를 가진다.</p>
 <p>regression 에서는 $\phi_i = (\mu_i, \sigma_i^2)$ 와 $\mathcal N(\mu_i, \sigma_i^2)$ 로 두어 최종 $f(x_i)$가 가우시안을 따르게 하고, classification에서는 categorical distribution의 logits로 두었다.</p>
@@ -214,6 +216,9 @@
           </li>
           <li class="mb-3"><a class="text-dark"
               href="/categories/vocoder">Vocoder</a>
+          </li>
+          <li class="mb-3"><a class="text-dark"
+              href="/categories/writing">Writing</a>
           </li>
         </ul>
       </div>

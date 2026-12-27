@@ -30,11 +30,11 @@
       <description>Consistency Models, Song et al., 2023. [arXiv:2303.01469] Keyword: Consistency Models, Probability Flow ODE Problem: Slow generation of Diffuison Models.</description>
     </item>
     <item>
-      <title>Essay: VAE as a 1-step Diffusion Model</title>
+      <title>VAE as a 1-step Diffusion Model</title>
       <link>https://revsic.github.io/blog/1-step-diffusion/</link>
       <pubDate>Sun, 13 Oct 2024 21:54:55 +0900</pubDate>
       <guid>https://revsic.github.io/blog/1-step-diffusion/</guid>
-      <description>Essay on VAE and its relationship to diffusion model Keyword: VAE, Diffusion Model, VDM, VLB Introduction</description>
+      <description>Keyword: VAE, Diffusion Model, VDM, VLB Introduction&#xA;DDPM[arXiv:2006.11239] 이후 Diffusion Model은 그 합성 품질에 힘입어 빠른 속도로 발전해 왔다.</description>
     </item>
     <item>
       <title>VALL-E, Residual Quantization</title>
@@ -44,11 +44,11 @@
       <description>VALL-E and residual quantization. Keyword: VALL-E, EnCodec, Residual Quantization, DDPM, Diffusion Introduction</description>
     </item>
     <item>
-      <title>Essay: Generative models, Mode coverage</title>
+      <title>Generative models, Mode coverage</title>
       <link>https://revsic.github.io/blog/coverage/</link>
       <pubDate>Sun, 15 Jan 2023 11:03:08 +0900</pubDate>
       <guid>https://revsic.github.io/blog/coverage/</guid>
-      <description>Essay of generative models, Mode coverage Keyword: Excplicit, Implicit modeling, Contrastive learning Introduction</description>
+      <description>Keyword: Excplicit, Implicit modeling, Contrastive learning Introduction&#xA;근래의 Generative Models는 VAE[arXiv:2112.</description>
     </item>
     <item>
       <title>Survey: Neural TTS and Attention Alignment</title>
