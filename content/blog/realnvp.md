@@ -46,7 +46,9 @@ $$\log p_\theta(x^{(i)}) = D_{KL}(q_\phi(z|x^{(i)})||p_\theta(z|x^{(i)})) + \mat
 
 이 중 연산이 가능한 두번째 RHS term만을 발췌해 variational lower bound라 부른다.
 
-$$\log p_\theta(x^{(i)}) \ge \mathbb E_{q_\phi}\left[\log\frac{p_\theta(x, z)}{q_\phi(z|x)}\right] = \mathbb E_{q_\phi(z|x^{(i)})}\left[ \log p_\theta(x^{(i)}|z) \right] - D_{KL}(q_\phi(z|x^{(i)})||p_\theta(z))$$
+$$\begin{align}
+\log p_\theta(x^{(i)}) &\ge \mathbb E_{q_\phi}\left[\log\frac{p_\theta(x, z)}{q_\phi(z|x)}\right] \\\\
+&= \mathbb E_{q_\phi(z|x^{(i)})}\left[ \log p_\theta(x^{(i)}|z) \right] - D_{KL}(q_\phi(z|x^{(i)})||p_\theta(z))\end{align}$$
 
 Rezende & Mohamed(2015)[1]에서는 성공적인 variational inference를 위해 1) derivatives of log-likelihood $\nabla_\phi\mathbb E_{q_\phi(z)}\left[\log p_\theta(x|z)\right]$ 연산의 효율성과 2) approximate posterior $q(\cdot)$의 유연함이 필요하다 이야기한다.
 
@@ -186,8 +188,8 @@ Normalizing flow의 시작이 Rezende & Mohamed (2015)[1]는 아니었다. densi
 
 **Reference**
 
-[1] Rezende, D. J. and Mohamed, S. Variational inference with normalizing flows. In ICML 2015. \
-[2] Kingma, D. P. and Welling, M. Auto-encoding variational bayes. In ICLR 2014. \
-[3] Dinh, L., Sohl-Dickstein, J. and Bengio, S. Density estimation using Real NVP. In ICLR 2017. \
-[4] Tabak, E. G. and Vanden-Eijnden, E. Density estimation by dual ascent of the log-likelihood. *Communications in Mathematical Sciences*, 2010. \
-[5] Tabak, E. G. and Turner, C. V. A family of nonparametric density estimation algorithms. *Communications on Pure and Applied Mathmatics*, 2013.
+[1] Variational inference with normalizing flows. Rezende & Mohamed, ICML 2015. \
+[2] Auto-encoding variational bayes. Kingma & Welling, ICLR 2014. \
+[3] Density estimation using Real NVP. Dinh et al., ICLR 2017. \
+[4] Density estimation by dual ascent of the log-likelihood. Tabak & Vanden-Eijnden, 2010. \
+[5] A family of nonparametric density estimation algorithms. Tabak & Turner, 2013.

@@ -254,7 +254,7 @@ VDM을 활용해 DiffWave를 개선한 코드를 개인적으로 작성해 보�
 
 **Reference**
 
-[1] Ho, J., Jain, A. and Abbeel, P. Denoising Diffusion Probabilistic Models. In NeurIPS 2020. \
-[2] Kong, Z., Ping, W., Zhao, K. and Catanzaro, B. DiffWave: A Versatile Diffusion Model for Audio Synthesis. In ICLR 2021. \
-[3] Chen, N., Zhang, Y., Zen, H., Weiss, R. J., Norouzi, M. and Chan, W. WaveGrad: Estimating Gradients for Waveform Generation. \
-[4] Kingma, D. P., Salimans, T., Poole, B. and Ho, J. Variational Diffusion Models. 
+[1] Denoising Diffusion Probabilistic Models. Ho et al., NeurIPS 2020. \
+[2] DiffWave: A Versatile Diffusion Model for Audio Synthesis. Kong et al., ICLR 2021. \
+[3] WaveGrad: Estimating Gradients for Waveform Generation. Chen et al., ICLR 2021. \
+[4] Variational Diffusion Models. Kingma et al., NeurIPS 2021.

@@ -28,7 +28,7 @@ type: "post"
 
 - Research about the Automatic Fuzzing Harness Generation
 - Keyword: Software Testing, Fuzzing, Harness Generation, Large Language Model, LLM
-- Basis: How to increate Branch Coverage in fuzzing.
+- Question: How to increase Branch Coverage in fuzzing.
 - Problem: Low TP Rate in Harness Generation with PromptFuzz.
 - Solution: Agentic Harness Generation.
 - Benefits: Improved Branch Coverage of the three projects; libxml2, libpcap, and libaom.
@@ -63,7 +63,7 @@ OSS-Fuzz-Gen, PromptFuzz 등 프로젝트는 이에 대응하기 위해 LLM을 �
 
 이번 졸업 프로젝트는 이러한 맥락 속에서 OSS-Fuzz-Gen과 PromptFuzz의 문제점을 정의하고, 그 개선점으로 AgentFuzz; Agentic fuzz harness generation을 제안한다.
 
-**Relative Works: OSS-Fuzz-Gen**
+**Related Work: OSS-Fuzz-Gen**
 
 OSS-Fuzz[[google/oss-fuzz](https://github.com/google/oss-fuzz)]는 구글에서 운영하는 오픈소스 Fuzzing 프로젝트이다. 오픈소스 제공자가 빌드 스크립트와 Fuzzer를 제공하면 구글이 ClusterFuzz[[google/cluster-fuzz](https://github.com/google/clusterfuzz)]를 통해 Google Cloud Platform(이하 GCP) 위에서 분산 Fuzzing을 구동-결과를 통고해 주는 방식으로 작동한다.
 
@@ -166,7 +166,7 @@ FYI. 끝내 Syntax Error 해결에 실패한 경우 해당 Harness는 폐기하�
 
 OSS-Fuzz-Gen은 LLM을 활용하여 tinyxml2 등 프로젝트에서 Test Coverage를 30%까지 추가 획득하였다고 이야기한다[[googleblog](https://security.googleblog.com/2023/08/ai-powered-fuzzing-breaking-bug-hunting.html)].
 
-**Relative Works: PromptFuzz**
+**Related Work: PromptFuzz**
 
 OSS-Fuzz-Gen은 LLM을 기반으로 가용한 Harness를 생성할 수 있다는 점을 보였다. 하지만, 대개 함수 개개에 대한 Harness를 작성하기에, API 간의 유기 관계를 테스트하는 것에는 한계가 있다. 특히나 Internal State를 공유하고, 이에 따라 조건 분기를 취하는 라이브러리의 경우, 어떻게 API를 조합하느냐에 따라 trigging할 수 있는 코드 블럭의 부류가 달라질 수 있다. 
 
@@ -820,7 +820,7 @@ Coverage Ungrowth, Critical Path Unhit의 주요 문제는 생성된 Harness가 
 
 결국 PromptFuzz 또한 이러한 문제를 인지하고 있었으며, 그의 대책으로 FDP를 도입한 것으로 보인다.
 
-AgentFuzz에서는 아직 FDP 대치 모듈을 구현하지 않았기에, 관련된 논의는 Future Works로 남긴다.
+AgentFuzz에서는 아직 FDP 대치 모듈을 구현하지 않았기에, 관련된 논의는 Future Work로 남긴다.
 
 **Prompt Engineering**
 
@@ -953,16 +953,15 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
 
 libpcap, libxml2, libaom에서는 성능 향상을 확인, lcms, c-ares, zlib, libtiff에서는 큰 하락을 보였다.
 
-**Future works**
+**Future work**
 
-여전히 실험해 보고 점검해 보아야 할 영역이 많다. \
-Q. Context length를 줄인 것이 실질적으로 반복 현상 완화에 도움이 되었는가 \
-Q. `Quality` 지표는 생성에 영향을 미치는가, API가 1회만 테스트 될 경우 조합에 관한 시도는 없는 것 아닌가 \
-Q. Prompt Engineering을 통해 더 개선할 수 있는가 \
-Q. Coverage Ungrowth에는 어떤 피드백이 유효한가
+여전히 실험해 보고 점검해 보아야 할 영역이 많다.
+- Context length를 줄인 것이 실질적으로 반복 현상 완화에 도움이 되었는가
+- `Quality` 지표는 생성에 영향을 미치는가, API가 1회만 테스트 될 경우 조합에 관한 시도는 없는 것 아닌가
+- Prompt Engineering을 통해 더 개선할 수 있는가
+- Coverage Ungrowth에는 어떤 피드백이 유효한가
 
-그 외에도 lcms, c-ares, zlib, libtiff에서는 왜 성능 하락이 발생했는지도 확인이 필요하고, \
-FDP 도입 및 스케쥴러의 구현도 필요하다. 
+그 외에도 lcms, c-ares, zlib, libtiff에서는 왜 성능 하락이 발생했는지도 확인이 필요하고, FDP 도입 및 스케줄러의 구현도 필요하다. 
 
 급하게 졸업 프로젝트를 마무리 짓다 보니 아쉬운게 많다. \
 시간이 된다면, 더 투자하여 개선을 시도해보고자 한다.

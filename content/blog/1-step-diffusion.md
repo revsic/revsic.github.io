@@ -1,5 +1,5 @@
 ---
-title: "Essay: VAE as a 1-step Diffusion Model"
+title: "VAE as a 1-step Diffusion Model"
 date: 2024-10-13T21:54:55+09:00
 draft: false
 
@@ -7,7 +7,7 @@ draft: false
 image: "images/post/1-step-diffusion/vae.png"
 
 # meta description
-description: "Essay: VAE as a 1-step Diffusion Model"
+description: "VAE as a 1-step Diffusion Model"
 
 # taxonomies
 categories:
@@ -27,7 +27,6 @@ tags:
 type: "post"
 ---
 
-- Essay on VAE and its relationship to diffusion model
 - Keyword: VAE, Diffusion Model, VDM, VLB
 
 **Introduction**
@@ -42,8 +41,8 @@ DDPM은 어떻게 VAE 보다 더 실제같은 이미지를 생성할 수 있었�
 |-| --- | ---- |
 | Objective | VLB | VLB |
 | Size of latent variable | Smaller than data dimension | Same with data dimension |
-| Generation | Single forward pass | Multiple forward passe (T-steps) |
-| Architecture | Autoencoder w/Bottleneck | U-Net w/Time-embedding |
+| Generation | Single forward pass | Multiple forward passes |
+| Architecture | Autoencoder w/Bottleneck | U-Net w/Time condition |
 
 **Revisit: Variational Lowerbounds**
 
@@ -53,7 +52,7 @@ VAE는 몇 가지 문제 상황을 가정한다.
 
 $z$는 prior distribution $p(z)$에서 샘플링되고, $x$는 조건부 분포 $p(x|z;\theta)$에 의해 생성된다. (그리고 각 분포는 $z$와 $\theta$에 대해 미분가능하다 가정한다)
 
-우리는 $p(z)$가 어떻게 생긴 분포인지 모르기 때문에, $p(x; \theta) = \int p(z)p(x|z; \theta)dz$의 marginalize가 불가능하다. (그렇기에 true posterior $p(z|x) = p(x|z)p(z)/(x)$ 역시 연산 불가능하다)
+우리는 $p(z)$가 어떻게 생긴 분포인지 모르기 때문에, $p(x; \theta) = \int p(z)p(x|z; \theta)dz$의 marginalize가 불가능하다. 그렇기에 또한 true posterior $p(z|x) = p(x|z)p(z)/(x)$ 역시 연산 불가능하다.
 
 이에 대응하고자 VAE에서는 approximate posterior $q(z|x; \phi)$를 도입하여 $\phi$와 $\theta$를 동시에 업데이트할 수 있는 objective function $\mathcal L$을 제안하였다.
 
@@ -85,7 +84,7 @@ VAE는 latent variable의 dimension은 대개 데이터보다 작다. Diffusion�
 
 이후 VAE와 GAN 모두, 데이터 차원과 같은 크기의 잠재 변수를 도입하여 성능 향상을 본 모델이 나온다. StyleGAN[[arXiv:1812.04948](https://arxiv.org/abs/1812.04948)]은 이미지의 stochastic detail을 생성하기 위해 $\mathbb R^{\mathrm{H\times W\times 1}}$의 single-channel noise를 더하였고, NVAE[[arXiv:2007.03898](https://arxiv.org/abs/2007.03898)]는 U-Net-like architecture를 도입하면서 residual signal을 latent variable로 모델링한다.
 
-{{< figure src="/images/post/1-step-diffusion/1.png" width="100%" caption="Left: Figure 1, Karras et al.(StyleGAN), 2018 / Right: Figure 2, Vahdat & Kautz(NVAE), 2020." >}}
+{{< figure src="/images/post/1-step-diffusion/1.png" width="100%" caption="(Left) Fig. 1, Karras et al., 2018 (StyleGAN), (Right) Fig. 2, Vahdat & Kautz, 2020. (NVAE)" >}}
 
 다만 둘 모두 이론적 근거를 제시하기보단 Ablation study를 통해 정량적, 정성적 개선 정도를 보인다.
 

@@ -264,10 +264,6 @@ ANF[5], VFlow[6]와의 차이가 있다면, 기존의 augmented flow는 마지�
 
 **Discussion**
 
-(사견)
-
-꽤 긴 시간 공부해서 글을 쓰게 되었다. 정확한 이야기를 전달하고 싶었지만, 유난히 확신이 서지 않는다.
-
 Normalizing flow는 bijectivity를 근간으로 하기에, prior와 real data 사이의  topological mismatch를 bi-Lipschitz constant를 발산시킴으로써 해결해야 했다. 
 
 이 과정에서 precision 상 한계를 가진 머신은 inversion에 numerical stability를 보장하지 못한다는 문제가 제기되었고, 이 해결책으로 bi-Lipschitz constant를 제한하자면서 trade-off의 관계가 발생했다.
@@ -280,10 +276,10 @@ CIF[7]는 이를 위해 normalizing flow에 hierarchy를 구성하고, additiona
 
 **Reference**
 
-[1] Behrmann, J., Grathwohl, W., Chen, T. Q., Duvenaud, D. and Jacobsen, J.-H. Invertible Residual Networks. In ICML 2019. \
-[2] Chen, T. Q., Behrmann, J., Duvenaud, D. and Jacobsen, J.-H. Residual Flows for Invertible Generative Modeling. In NeurIPS 2019. \
-[3] Miyato, T., Katoka, T., Koyama, M. and Yoshida, Y. Spectral Normalization for Generative Adversarial Networks. In ICLR 2018. \
-[4] Behrmann, J., Vicol, P., Wang, K.-C., Grosse, R. B., Jacobsen, J.-H. On the Invertibility of Invertible Neural networks. 2019. \
-[5] Huang, C., Dinh, L. and Courville, A. Augmented Normalizing Flows: Bridging the Gap Between Generative Flows and Latent Variable models. 2020. \
-[6] Chen, J., et al. VFlow: More Expressive Generative Flows with Variational Data Augmentation. In ICML 2020. \
-[7] Cornish, R.,  Caterini, A., Deligiannidis, G., Doucet, A. Relaxing Bijectivity Constraints with Continuously Indexed Normalising Flows. In ICML 2020.
+[1] Invertible Residual Networks. Behrmann et al., ICML 2019. \
+[2] Residual Flows for Invertible Generative Modeling. Chen et al., NeurIPS 2019. \
+[3] Spectral Normalization for Generative Adversarial Networks. Miyato et al., ICLR 2018. \
+[4] On the Invertibility of Invertible Neural networks. Behrmann et al., 2019. \
+[5] Augmented Normalizing Flows: Bridging the Gap Between Generative Flows and Latent Variable models. Huang et al., 2020. \
+[6] VFlow: More Expressive Generative Flows with Variational Data Augmentation. Chen et al., ICML 2020. \
+[7] Relaxing Bijectivity Constraints with Continuously Indexed Normalising Flows. Cornish et al., ICML 2020.

@@ -269,13 +269,13 @@ residual network의 invertibility와 그 한계를 소개한 [i-ResNet, CIF](../
 
 **Reference**
 
-[1] Rezende, D. J. and Mohamed, S. Variational inference with normalizing flows. In ICML 2015. \
-[2] Dinh, L., Sohl-Dickstein, J. and Bengio, S. Density estimation using Real NVP. In ICLR 2017. \
-[3] Kingma, D. P. and Dhariwal, P. Glow: Generative Flow with Invertible 1x1 Convolutions. In NIPS 2018. \
-[4] Ho, J. et al. Flow++: Improving flow-based generative models with variational dequantization and architecture design. In ICML 2019. \
-[5] Huang, C., Dinh, L. and Courville, A. Augmented Normalizing Flows: Bridging the Gap Between Generative Flows and Latent Variable models. 2020. \
-[6] Chen, J., et al. VFlow: More Expressive Generative Flows with Variational Data Augmentation. In ICML 2020. \
-[7] Cornish, R.,  Caterini, A., Deligiannidis, G., Doucet, A. Relaxing Bijectivity Constraints with Continuously Indexed Normalising Flows. In ICML 2020. \
-[8] Nielsen, D., Jaini, P.,  Hoogeboom, E., Winther, O., Welling, M. SurVAE Flows: Surjections to Bridge the Gap between VAEs and Flows. In NeurIPS 2020. \
-[9] Ho, J., Jain, A., Abbeel, P. Denoising Diffusion Probabilistic Models. In NeurIPS 2020. \
-[10] Kingma, P, D. and Welling, M. Auto-Encoding Variational Bayes. In ICLR 2014.
+[1] Variational inference with normalizing flows. Rezende & Mohamed, ICML 2015. \
+[2] Density estimation using Real NVP. Dinh et al., ICLR 2017. \
+[3] Glow: Generative Flow with Invertible 1x1 Convolutions. Kingma & Dhariwal, NIPS 2018. \
+[4] Flow++: Improving flow-based generative models with variational dequantization and architecture design. Ho et al., ICML 2019. \
+[5] Augmented Normalizing Flows: Bridging the Gap Between Generative Flows and Latent Variable models. Huang et al., 2020. \
+[6] VFlow: More Expressive Generative Flows with Variational Data Augmentation. Chen et al., ICML 2020. \
+[7] Relaxing Bijectivity Constraints with Continuously Indexed Normalising Flows. Cornish et al., ICML 2020. \
+[8] SurVAE Flows: Surjections to Bridge the Gap between VAEs and Flows. Nielsen et al., NeurIPS 2020. \
+[9] Denoising Diffusion Probabilistic Models. Ho et al., NeurIPS 2020. \
+[10] Auto-Encoding Variational Bayes. Kingma & Welling, ICLR 2014.

@@ -184,8 +184,6 @@ RealNVP[2], Glow[3], FlowW++[4]로 넘어오는 과정이 정량적으로 잘 �
 
 **Discusion**
 
-(사견)
-
 Flow는 bijective라는 constraint로 인해 기존의 nonlinearity를 근간으로 하는 expressiveness를 충분히 누리지 못했다. 그렇기 때문에 Flow 발전 초기에는 더욱 bijective block을 충분히 engineering 하여 표현력을 높이고자 하는 연구가 많았던 것 같다.
 
 그 과정에서 actnorm, invertible 1x1 convolution, logistic coupler, variational dequantization 등 다양한 블럭이 나왔고, 이번 기회에 이를 소개하고자 했다.
@@ -194,9 +192,9 @@ Flow는 bijective라는 constraint로 인해 기존의 nonlinearity를 근간으
 
 **Reference**
 
-[1] Rezende, D. J. and Mohamed, S. Variational inference with normalizing flows. In ICML 2015. \
-[2] Dinh, L., Sohl-Dickstein, J. and Bengio, S. Density estimation using Real NVP. In ICLR 2017. \
-[3] Kingma, D. P. and Dhariwal, P. Glow: Generative Flow with Invertible 1x1 Convolutions. In NIPS 2018. \
-[4] Ho, J. et al. Flow++: Improving flow-based generative models with variational dequantization and architecture design. In ICML 2019. \
-[5] Uria, B., Murray, I. and Larochelle, Hugo. RNADE: The real-valued neural autoregressive density-estimator. In NeurIPS 2013.
-[6] Vaswani, A. et al. Attention is all you need. In NeurIPS 2017.
+[1] Variational inference with normalizing flows. Rezende & Mohamed, ICML 2015. \
+[2] Density estimation using Real NVP. Dinh et al., ICLR 2017. \
+[3] Glow: Generative Flow with Invertible 1x1 Convolutions. Kingma & Dhariwal, NIPS 2018. \
+[4] Flow++: Improving flow-based generative models with variational dequantization and architecture design. Ho et al., ICML 2019. \
+[5] RNADE: The real-valued neural autoregressive density-estimator. Uria et al., NeurIPS 2013.
+[6] Attention is all you need. Vaswani et al., NeurIPS 2017.

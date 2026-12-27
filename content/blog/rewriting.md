@@ -56,11 +56,11 @@ pretrain된 generator $G(\cdot; \theta_0)$가 주어질 때, 모델은 각각의
 
 이때 하고자 하는 것은 새로운 rule을 따르는 $\theta_1$을 만드는 것이고, 이는 $x_{*i} \approx G(z_i; \theta_1)$을 만족할 것이다.
 
-$\theta_1 = \arg\min_\theta \mathcal L_{\mathrm{smooth}}(\theta) + \lambda \mathcal L_\mathrm{constraint}(\theta)$
-
-$\mathcal L_\mathrm{smooth}(\theta) \overset{\Delta}{=} \mathbb E_z[\mathcal l(G(z; \theta_0), G(z; \theta))]$
-
-$\mathcal L_\mathrm{constraint}(\theta) \overset{\Delta}{=} \sum_i \mathcal l(x_{*i}, G(z_i; \theta))$
+$$\begin{align}
+\theta_1 &= \arg\min_\theta \mathcal L_{\mathrm{smooth}}(\theta) + \lambda \mathcal L_\mathrm{constraint}(\theta) \\\\
+\mathcal L_\mathrm{smooth}(\theta) &\overset{\Delta}{=} \mathbb E_z[\mathcal l(G(z; \theta_0), G(z; \theta))] \\\\
+\mathcal L_\mathrm{constraint}(\theta) &\overset{\Delta}{=} \sum_i \mathcal l(x_{*i}, G(z_i; \theta))
+\end{align}$$
 
 고전적인 해결책은 generator의 전체 parameter set $\theta_0$를 두 가지 constraint에 맞게 gradient 기반의 optimization을 진행하는 것이다. 이때 $\mathcal l(\cdot)$은 perceptual distance를 의미한다. 
 
@@ -70,11 +70,11 @@ $\mathcal L_\mathrm{constraint}(\theta) \overset{\Delta}{=} \sum_i \mathcal l(x_
 
 특정 layer L과 L-1 layer까지의 feature map k를 가정할 때 L의 output은 $v = f(k; W_0)$가 된다. 원본 이미지의 latent $z_{i}$가 feature $k_{*i}$를 만들 때 $v_i = f(k_{*i}; W_0)$를 가정하고, 직접 수정한 output에 대응하는 feature map $v_{*i}$를 구할 수 있으면 objective는 다음과 같다.
 
-$W_1 = \arg\min_W \mathcal L_{\mathrm{smooth}}(W) + \lambda \mathcal L_\mathrm{constraint}(W)$
-
-$\mathcal L_\mathrm{smooth}(W) \overset{\Delta}{=} \mathbb E_z[|| f(k; W_0) - f(k; W)||^2]$
-
-$\mathcal L_\mathrm{constraint}(W) \overset{\Delta}{=} \sum_i ||v_{*i} - f(k_{*i}; W)||^2$
+$$\begin{align}
+W_1 &= \arg\min_W \mathcal L_{\mathrm{smooth}}(W) + \lambda \mathcal L_\mathrm{constraint}(W) \\\\
+\mathcal L_\mathrm{smooth}(W) &\overset{\Delta}{=} \mathbb E_z[|| f(k; W_0) - f(k; W)||^2] \\\\
+\mathcal L_\mathrm{constraint}(W) &\overset{\Delta}{=} \sum_i ||v_{*i} - f(k_{*i}; W)||^2
+\end{align}$$
 
 perceptual distance는 higher semantic을 표현하는 feature map 사이의 l2-distance를 상정한다. 이때 W만으로도 parameter의 양이 충분히 많을 수 있기에, overfit을 제한하면서 더 나은 일반화를 위해 학습 방향을 고정할 필요가 있었고, 특정 direction으로만 optimization 되도록 constraint를 추가한 gradient descent를 사용하였다.
 
@@ -94,11 +94,11 @@ perceptual distance는 higher semantic을 표현하는 feature map 사이의 l2-
 
 key는 $\mathbb R^N$의 vector이므로 최대 N개까지 orthogonal 할 수 있고, 더 많은 key-value pair를 기록하기 위해서는 $v_i \approx Wk_i$를 approximately equal한 조건을 취하여 error를 minimizing 하는 방식으로 구성한다.
 
-$W_0 \overset{\Delta}{=} \arg \min_W \sum_i ||v_i - Wk_i||^2$
+$$W_0 \overset{\Delta}{=} \arg \min_W \sum_i ||v_i - Wk_i||^2$$
 
 이때 $K \overset\Delta= [k_1|...|k_S] \in \mathbb R^{N\times S}$ 와 $V \overset\Delta= [v_1|...|v_S] \in \mathbb R^{M\times S}$ 로 가정하면 multiple nonorthogonal key, value pair에 대한 associative memory를 구성할 수 있다.
 
-$W_0 = \arg\min_W \sum_i||V - WK||^2$
+$$W_0 = \arg\min_W \sum_i||V - WK||^2$$
 
 그리고 이는 least square solution $W_0KK^T = VK^T$와 pseudo-inverse $K^+$에 대해 $W_0 = VK^+$로 표현된다.
 
@@ -114,17 +114,16 @@ $W_0 = \arg\min_W \sum_i||V - WK||^2$
 
 이를 표현하면 $W_1 = \arg\min_W ||V - WK||^2$와 $v_* = W_1k_*$를 만족 시키는 constrained least-square (CLS) problem으로 구성되고, 이의 해는 다음과 같이 정리된다.
 
-$W_1KK^T = VK^T + \Lambda k_*^T$
-
-$W_1KK^T = W_0KK^T + \Lambda k_*^T$
-
-$W_1 = W_0 + \Lambda(C^{-1}k_*)^T$ 
+$$\begin{align}
+W_1KK^T &= VK^T + \Lambda k_*^T \\\\
+W_1KK^T &= W_ 0KK^T + \Lambda k_ *^T \\\\
+W_1 &= W_ 0 + \Lambda(C^{-1}k_ *)^T
+\end{align}$$
 
 이 때 $C \overset\Delta= KK^T$로 구성하면 key가 zero-mean일 때 covariance로 해석될 수 있다. 결국 $\Lambda \in \mathbb R^M$를 구하는 문제로 귀결된다. 여기서 $d \overset\Delta= C^{-1}k_*$로 가정하면 $W_1 = W_0 + \Lambda d^T$로 볼 수 있고, 풀이는 다음과 같다.
 
-$\left[ \begin{array}{c|c} W_1 & \Lambda \end{array} \right] \left[ \begin{array}{c|c} I & k_* \\\\ \hline -d^T & 0 \end{array} \right] = \left[ \begin{array}{c|c} W_0 & v_* \end{array}\right]$
-
-$\left[ \begin{array}{c|c} W_1 & \Lambda \end{array} \right] = \left[ \begin{array}{c|c} W_0 & v_* \end{array} \right] \left[ \begin{array}{c|c} I & k_* \\\\ \hline -d^T & 0 \end{array} \right]^{-1}$
+$$\left[ \begin{array}{c|c} W_1 & \Lambda \end{array} \right] \left[ \begin{array}{c|c} I & k_* \\\\ \hline -d^T & 0 \end{array} \right] = \left[ \begin{array}{c|c} W_0 & v_* \end{array}\right] \\\\
+\left[ \begin{array}{c|c} W_1 & \Lambda \end{array} \right] = \left[ \begin{array}{c|c} W_0 & v_* \end{array} \right] \left[ \begin{array}{c|c} I & k_* \\\\ \hline -d^T & 0 \end{array} \right]^{-1}$$
 
 여기서 주목할 점은 2가지이다.
 1. user requested mapping $k_* \to v_*$의 soft error-minimization objective가 d라는 straight-line을 따라 update해야 하는 hard constraint로 바뀜
@@ -150,15 +149,16 @@ preview의 수식을 다시 들고오면, $W_1 = \arg\min_W ||V-WK||^2$는 smoot
 
 linear phase에서는 $\Lambda$를 linear system을 통해 풀었다면, nonlinear phase에서는 gradient 기반의 optimization이 필요하다. 이때 $\Lambda$는 requested value와 direction에 의존하는 변수이기 때문에 이를 objective로 하는 optimization을 진행한다.
 
-$\Lambda_1 = \arg\min_{\Lambda \in \mathbb R^M}||v_* - f(k_*; W_0 + \Lambda d^T)||$
+$$\Lambda_1 = \arg\min_{\Lambda \in \mathbb R^M}||v_* - f(k_*; W_0 + \Lambda d^T)||$$
 
 만약 requested key-value pair가 하나가 아닌 여럿이라면, rank-1 대신 low-rank optimization이 될 것이고, S개 pair에 대해 다음과 같이 표현할 수 있다.
 
-$d_i = C^{-1}K_{*i}$
-
-$D_S \overset\Delta= [d_1|...|d_S]$
-
-$\Lambda_S = \arg\min_{\Lambda \in \mathrm R^{M \times S}} || V_* - f(K_*; W_0 + \Lambda D_S^T)||$
+$$\begin{align}
+d_ i &= C^{-1}K_{*i} \\\\
+D_ S &\overset\Delta= [d_ 1|...|d_ S] \\\\
+\Lambda_S &= \arg\min_ {\Lambda \in \mathrm R^{M \times S}} || V_ * - f(K_ *; W_ 0 + \Lambda D_ S^T)||
+\end{align}
+$$
 
 그리고 update는 $W_S = W_0 + \Lambda_S D_S^T$로 이뤄질 것이다. 
 

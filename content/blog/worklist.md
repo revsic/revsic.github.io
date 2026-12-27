@@ -241,20 +241,26 @@ Mixtral 8x7B Activation-aware Quantization supports.
 
 **Works**
 
-1. AI for Offensive Security, Freelance Researcher \
+1. Research Engineer \
+[Robai](https://robai.tech/) (2026.12. ~)
+
+2. Freelance Researcher \
+[Robai](https://robai.tech/) (2026.06. ~ 2026.12.)
+
+3. AI for Offensive Security, Freelance Researcher \
 [Theori](https://theori.io/) (2025.02. ~ 2025.08.)
 
-2. AI for Offensive Security, Senior Researcher \
+4. AI for Offensive Security, Senior Researcher \
 [Theori](https://theori.io/) (2024.10. ~ 2025.02.)
 
-3. Research Team Lead \
+5. Research Team Lead \
 [Theori](https://theori.io/) (2023.08. ~ 2024.10.)
 
-4. Video Synthesis, AI Researcher \
+6. Video Synthesis, AI Researcher \
 [LionRocket](https://lionrocket.ai) (2021.10. ~ 2022.10., 2023.03. ~ 2023.08.)
 
-5. Research Team Lead \
+7. Research Team Lead \
 [LionRocket](https://lionrocket.ai) (2021.04. ~ 2023.08.)
 
-6. Speech Synthesis, AI Researcher \
+8. Speech Synthesis, AI Researcher \
 [LionRocket](https://lionrocket.ai) (2019.09. ~ 2021.10., 2022.10. ~ 2023.02.)

@@ -256,11 +256,11 @@ representation learning, unsupervised, probabilistic modeling 등 데이터의 �
 
 **Reference**
 
-[1] Huang, C., Dinh, L. and Courville, A. Augmented Normalizing Flows: Bridging the Gap Between Generative Flows and Latent Variable models. 2020. \
-[2] Chen, J., et al. VFlow: More Expressive Generative Flows with Variational Data Augmentation. In ICML 2020. \
-[3] Kingma, D. P. and Dhariwal, P. Glow: Generative Flow with Invertible 1x1 Convolutions. In NIPS 2018. \
-[4] Ho, J. et al. Flow++: Improving flow-based generative models with variational dequantization and architecture design. In ICML 2019. \
-[5] Zagoruyko, S. and Komodakis, N. Wide Residual Networks. 2016. \
-[6] Vaswani, A., et al. Attention is all you need. In NeurIPS 2017. \
-[7] Kingma, D. P. and Welling, M. Auto-encoding variational bayes. In ICLR 2014. \
-[8] Dinh, L., Sohl-Dickstein, J. and Bengio, S. Density estimation using Real NVP. In ICLR 2017.
+[1] Augmented Normalizing Flows: Bridging the Gap Between Generative Flows and Latent Variable models. Huang et al., 2020. \
+[2] VFlow: More Expressive Generative Flows with Variational Data Augmentation. Chen et al., ICML 2020. \
+[3] Glow: Generative Flow with Invertible 1x1 Convolutions. Kingma and Dhariwal, NIPS 2018. \
+[4] Flow++: Improving flow-based generative models with variational dequantization and architecture design. Ho et al., ICML 2019. \
+[5] Wide Residual Networks. Zagoruyko and Komodakis, 2016. \
+[6] Attention is all you need. Vaswani et al., NeurIPS 2017. \
+[7] Auto-encoding variational bayes. Kingma and Welling, ICLR 2014. \
+[8] Density estimation using Real NVP. Dinh et al., ICLR 2017.

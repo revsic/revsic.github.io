@@ -1,5 +1,5 @@
 ---
-title: "Essay: Generative models, Mode coverage"
+title: "Generative models, Mode coverage"
 date: 2023-01-15T11:03:08+09:00
 draft: false
 
@@ -24,7 +24,6 @@ tags:
 type: "post"
 ---
 
-- Essay of generative models, Mode coverage
 - Keyword: Excplicit, Implicit modeling, Contrastive learning
 
 **Introduction**

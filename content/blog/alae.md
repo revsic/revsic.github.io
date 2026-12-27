@@ -44,7 +44,7 @@ Autoencoder는 encoder, generator pair로 representation과 generation 모두를
 
 여기서 착안하여 저자는 AE가 latent distribution을 data에서 학습할 수 있게 하였고, output distribution은 adversarial strategy를 통해 학습하였다. 이를 통해 GAN만큼의 generative power를 가지면서도 disentanglement를 더 용이하게 하는 것이다. 이는 근래 GAN 관련 분야에서 연구된 여러 기법이나 휴리스틱을 덜 사용하면서도 효과적으로 데이터를 모델링할 수 있게 한다.
 
-**Preliminaries: GAN Objectives**
+**Preliminary: GAN**
 
 본문에서 소개하는 GAN objective의 general formulation은 다음과 같다.
 
@@ -75,8 +75,6 @@ AE는 latent와의 bijection을 위해 reciprocity, 자기복원의 기능을 �
 ALAE에서는 이 discrepancy measure를 단순 l2로 두었는데, 이는 latent W에 어떠한 제약도 두고 싶지 않았기 때문이라고 한다. latent W에 distribution을 가정하고 KL-divergence와 같은 척도를 이용할 수도 있지만, 이렇게 되면 실상 F가 identity map과 같아지고 그 의미가 무색해진다. 대신 l2를 사용하였기 때문에 실제 데이터에 대한 latent $q_{E, D}(w)$와의 비교는 어려워졌다.
 
 inference에서는 E로 input data를 encoding 하여 만든 latent w와 G를 통해 이미지를 재생성하는 방식으로 작동한다.
-
-(StyleALAE에 대한 이야기는 보류한다.)
 
 **Detail**
 

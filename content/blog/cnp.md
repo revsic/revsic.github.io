@@ -56,11 +56,11 @@ observation O가 주어질 때 CNP는 $Q_\theta$ 의 conditional process를 가�
 
 CNP의 구조는 다음과 같다.
 
-$r_i = h_\theta(x_i, y_i) \quad \forall (x_i, y_i) \in O$
-
-$r = \oplus^n_i r_i$
-
-$\phi_i = g_\theta(x_i, r) \quad \forall x_i \in T$
+$$\begin{align}
+r_i &= h_\theta(x_i, y_i) \quad \forall (x_i, y_i) \in O \\\\
+r &= \oplus^n_i r_i \\\\
+\phi_i &= g_\theta(x_i, r) \quad \forall x_i \in T
+\end{align}$$
 
 이 때 $h_\theta: X \times Y \to \mathbb R^d$ 이고, $g_\theta: X \times \mathbb R^d \to \mathbb R^e$ 이다. $\oplus$는 observation embedding을 합치는 operation으로 본문에서는 permutation invariance를 지키기 위해 commutative 하다는 가정을 두었다.
 
